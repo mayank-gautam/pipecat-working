@@ -1,11 +1,16 @@
 [project]
-name = "pipecat-quickstart"
+name = "pipecat-phone-assistant"
 version = "0.1.0"
-description = "Quickstart example for building voice AI bots with Pipecat"
+description = "Phone AI assistant with Twilio and Azure using Pipecat"
 requires-python = ">=3.10"
 dependencies = [
-    "pipecat-ai[webrtc,daily,silero,deepgram,openai,cartesia,local-smart-turn-v3,runner]",
-    "pipecat-ai-cli"
+    "pipecat-ai[silero,openai,azure]>=0.0.50",
+    "python-dotenv>=1.0.0",
+    "loguru>=0.7.0",
+    "twilio>=8.0.0",
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.0",
+    "python-multipart>=0.0.6",
 ]
 
 [dependency-groups]
@@ -16,5 +21,6 @@ dev = [
 
 [tool.ruff]
 line-length = 100
+
 [tool.ruff.lint]
 select = ["I"]
