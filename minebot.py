@@ -48,10 +48,6 @@ async def root():
     return {"status": "Phone AI Assistant is running (Twilio)"}
 
 
-@app.get("/favicon.ico")
-async def favicon():
-    return Response(status_code=204)
-
 
 @app.post("/make-call")
 async def make_outbound_call(call_request: CallRequest):
@@ -83,14 +79,15 @@ async def make_outbound_call(call_request: CallRequest):
 
 @app.get("/call-connect")
 @app.post("/call-connect")
-async def call_connect(request: Request):
-    response = VoiceResponse()
-    connect = Connect()
-    stream = Stream(url=WEBSOCKET_URL)
-    connect.append(stream)
-    response.append(connect)
-    
-    return Response(content=str(response), media_type="application/xml")
+async def call_connect():
+    xml_response = f"""<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+    <Connect>
+        <Stream url="{WEBSOCKET_URL}"/>
+    </Connect>
+</Response>"""
+
+    return Response(content=xml_response, media_type="application/xml")
 
 
 @app.post("/call-status")
